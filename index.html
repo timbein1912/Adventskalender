@@ -2,20 +2,24 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <title>Adventskalender</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smillas Adventskalender 2026</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="hauptseite">
   <header>
-    <h1 class="main-title">🎄Smillas Adventskalender 2026 🎁</h1>
+    <h1 class="main-title">🎄 Smillas Adventskalender 2026 🎁</h1>
   </header>
 
   <main>
-    <div id="calendar" class="calendar">
-      <!-- Türchen werden per JavaScript eingefügt -->
-    </div>
+    <div id="calendar" class="calendar" aria-label="Sechs Adventstürchen"></div>
+
+    <section class="menu-section" aria-labelledby="menu-title">
+      <h2 id="menu-title">Unsere Abendessen</h2>
+      <p class="menu-subtitle">Am 6. bis 11. Dezember darfst du dein Wunschessen wählen.</p>
+      <div id="dinner-menu" class="dinner-menu"></div>
+    </section>
   </main>
-  
 
   <script src="script.js"></script>
 </body>

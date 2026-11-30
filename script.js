@@ -4,51 +4,91 @@
 const params = new URLSearchParams(window.location.search);
 const DEBUG = params.has("debug");
 
+const dinnerDates = [
+  { door: 1, date: "6. Dezember" },
+  { door: 2, date: "7. Dezember" },
+  { door: 3, date: "8. Dezember" },
+  { door: 4, date: "9. Dezember" },
+  { door: 5, date: "10. Dezember" },
+  { door: 6, date: "11. Dezember" }
+];
+
+function getSelection(door) {
+  const saved = localStorage.getItem(`advent-dinner-${door}`);
+  if (!saved) return null;
+
+  try {
+    return JSON.parse(saved);
+  } catch {
+    return { name: saved, link: "" };
+  }
+}
+
+function renderDinnerMenu() {
+  const menu = document.getElementById("dinner-menu");
+  if (!menu) return;
+
+  menu.innerHTML = "";
+
+  dinnerDates.forEach(({ door, date }) => {
+    const selected = getSelection(door);
+    const item = document.createElement("article");
+    item.className = "dinner-item";
+
+    item.innerHTML = `
+      <div class="dinner-date">
+        <span class="dinner-number">${String(door).padStart(2, "0")}</span>
+        <strong>${date}</strong>
+      </div>
+      <div class="dinner-choice ${selected ? "selected" : "empty"}">
+        ${selected
+          ? `🍽️ ${selected.name}${selected.link ? ` · <a class="menu-link" href="${selected.link}" target="_blank" rel="noopener noreferrer">Instagram-Link</a>` : ""}`
+          : "Noch offen"}
+      </div>
+    `;
+
+    menu.appendChild(item);
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const calendar = document.getElementById("calendar");
 
-  // Zahlen 1–24 in ein Array
-  const days = Array.from({ length: 24 }, (_, i) => i + 1);
-
-  // Array mischen, damit die Türchen durcheinander stehen
-  days.sort(() => Math.random() - 0.5);
-
-  const today = new Date();
-  //const today = new Date(2024, 11, 5); // Jahr egal, Monat 11 = Dezember
-  const currentDay = today.getDate();
-  const currentMonth = today.getMonth(); // 0 = Jan, 11 = Dez
-
   if (DEBUG) {
     document.body.classList.add("debug-mode");
-    console.log("DEBUG-MODUS: Alle Türchen sind offen.");
   }
 
-  days.forEach(day => {
+  const today = new Date();
+  const currentDay = today.getDate();
+  const currentMonth = today.getMonth();
+
+  dinnerDates.forEach(({ door, date }) => {
     const link = document.createElement("a");
     link.className = "door";
-    link.href = `doors/${day}.html`;
-    link.textContent = day;
+    link.href = `doors/${door}.html`;
+    link.setAttribute("aria-label", `Türchen ${door} für ${date}`);
 
-    // leichte Zufallsverschiebung in x/y Richtung
-    const offsetX = (Math.random() - 0.5) * 12; // -6px bis +6px
-    const offsetY = (Math.random() - 0.5) * 12;
-    link.style.setProperty("--offsetX", `${offsetX}px`);
-    link.style.setProperty("--offsetY", `${offsetY}px`);
+    const selection = getSelection(door);
+    link.innerHTML = `
+      <span class="door-number">${door}</span>
+      <span class="door-date">${date}</span>
+      ${selection ? '<span class="door-check" title="Bereits gewählt">✓</span>' : ""}
+    `;
 
-    // Sperrlogik nur wenn nicht im Debug-Modus
-    if (!DEBUG) {
-      const isDecember = currentMonth === 11; // Dezember
-      const isOpen = isDecember && day <= currentDay;
+    const isDecember = currentMonth === 11;
+    const isOpen = isDecember && door <= currentDay;
 
-      if (!isOpen) {
-        link.classList.add("locked");
-        link.addEventListener("click", (e) => {
-          e.preventDefault();
-          alert("Dieses Türchen ist noch geschlossen!");
-        });
-      }
+    if (!DEBUG && !isOpen) {
+      link.classList.add("locked");
+      link.href = "#";
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        alert(`Dieses Türchen öffnet sich am ${door}. Dezember!`);
+      });
     }
 
     calendar.appendChild(link);
   });
+
+  renderDinnerMenu();
 });
