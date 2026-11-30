@@ -71,7 +71,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const selection = getSelection(door);
     link.innerHTML = `
       <span class="door-number">${door}</span>
-      <span class="door-date">${date}</span>
       ${selection ? '<span class="door-check" title="Bereits gewählt">✓</span>' : ""}
     `;
 
