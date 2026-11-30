@@ -10,21 +10,31 @@
   <h1>Wähle dein Abendessen</h1>
   <p class="choice-date">Für den 6. Dezember</p>
 
-  <main class="swipe-area">
-    <article id="swipe-card" class="swipe-card" aria-live="polite">
-      <div id="meal-emoji" class="meal-emoji"></div>
-      <h2 id="meal-name" class="meal-name"></h2>
-      <p id="meal-note" class="meal-note"></p>
-      <span id="progress" class="progress"></span>
-    </article>
+  <main class="meal-grid" id="meal-grid" aria-label="Vier mögliche Abendessen">
+    <button class="meal-choice" type="button" data-meal="Spaghetti Carbonara">
+      <img src="../assets/images/Carbonara.jpg" alt="Spaghetti Carbonara">
+      <span>Spaghetti Carbonara</span>
+    </button>
+
+    <button class="meal-choice" type="button" data-meal="Butter Chickpea">
+      <img src="../assets/images/Chickpea.avif" alt="Butter Chickpea">
+      <span>Butter Chickpea</span>
+    </button>
+
+    <button class="meal-choice" type="button" data-meal="Lasagne">
+      <img src="../assets/images/lasanga.jpg" alt="Lasagne">
+      <span>Lasagne</span>
+    </button>
+
+    <button class="meal-choice" type="button" data-meal="Buffalo White Bean Quesadillas">
+      <img src="../assets/images/buffalo_quesadillas.jpg" alt="Buffalo White Bean Quesadillas">
+      <span>Buffalo White Bean Quesadillas</span>
+    </button>
   </main>
 
-  <div class="swipe-actions">
-    <button id="skip-button" class="skip-button" type="button">← Lieber nicht</button>
-    <button id="choose-button" class="choose-button" type="button">Das nehme ich →</button>
-  </div>
-
+  <p id="selection-status" class="selection-status" aria-live="polite"></p>
   <a class="back-link" href="../index.html">Zurück zum Kalender</a>
-  <script src="../door.js"></script>
+
+  <script src="door1.js"></script>
 </body>
 </html>
