@@ -56,6 +56,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (DEBUG) {
     document.body.classList.add("debug-mode");
+
+    const resetContainer = document.getElementById("debug-reset");
+    if (resetContainer) {
+      resetContainer.innerHTML = `
+        <button id="reset-selections" class="reset-button" type="button">
+          Alle Testauswahlen zurücksetzen
+        </button>
+      `;
+
+      document.getElementById("reset-selections").addEventListener("click", () => {
+        if (!window.confirm("Alle sechs gespeicherten Abendessen-Auswahlen löschen?")) return;
+
+        dinnerDates.forEach(({ door }) => {
+          localStorage.removeItem(`advent-dinner-${door}`);
+        });
+
+        window.location.reload();
+      });
+    }
   }
 
   const today = new Date();

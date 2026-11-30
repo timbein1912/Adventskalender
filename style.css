@@ -478,6 +478,33 @@ button:disabled {
   margin-top: 8px;
 }
 
+/* ================================
+   DEBUG RESET
+================================ */
+
+.debug-reset {
+  max-width: 920px;
+  margin: 0 auto;
+  text-align: right;
+}
+
+.reset-button {
+  display: none;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: #742127;
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.debug-mode .reset-button {
+  display: inline-block;
+}
+
 @media (max-width: 700px) {
   body.hauptseite {
     padding-top: 16px;
