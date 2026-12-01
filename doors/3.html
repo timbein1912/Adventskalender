@@ -2,9 +2,14 @@
 <html lang="de">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Türchen 3 – Abendessen</title><link rel="stylesheet" href="../style.css"></head>
 <body class="tuerchen choice-page" data-door="3" data-date="8">
-  <h1>Wähle dein Abendessen</h1><p class="choice-date">Abendessen am 8.12.</p>
-  <main class="swipe-area"><article id="swipe-card" class="swipe-card" aria-live="polite"><div id="meal-emoji" class="meal-emoji"></div><h2 id="meal-name" class="meal-name"></h2><p id="meal-note" class="meal-note"></p><span id="progress" class="progress"></span></article></main>
-  <div class="swipe-actions"><button id="skip-button" class="skip-button" type="button">← Lieber nicht</button><button id="choose-button" class="choose-button" type="button">Das nehme ich →</button></div>
-  <a class="back-link" href="../index.html">Zurück zum Kalender</a><script src="../door.js"></script>
+  <h1>Wähle dein Abendessen für den 8.12.</h1>
+  <main class="meal-grid" aria-label="Drei Abendessen">
+    <button class="meal-choice" type="button" data-meal="Creamy Lachs"><span class="meal-symbol" aria-hidden="true">🐟</span><span>Creamy Lachs</span></button>
+    <button class="meal-choice" type="button" data-meal="Selbstgemachte Köttbullar"><span class="meal-symbol" aria-hidden="true">🧆</span><span>Selbstgemachte Köttbullar</span></button>
+    <button class="meal-choice" type="button" data-meal="Rinderroulade"><span class="meal-symbol" aria-hidden="true">🥩</span><span>Rinderroulade</span></button>
+  </main>
+  <p id="selection-status" class="selection-status" aria-live="polite"></p>
+  <a class="back-link" href="../index.html">Zurück zum Kalender</a>
+  <script src="door-choice.js"></script>
 </body>
 </html>

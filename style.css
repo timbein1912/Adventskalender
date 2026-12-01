@@ -441,6 +441,15 @@ button:disabled {
   object-fit: cover;
 }
 
+.meal-symbol {
+  height: 210px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #fffdf7, #eee2c2);
+  font-size: 7rem;
+  line-height: 1;
+}
+
 .meal-choice span {
   min-height: 64px;
   display: grid;
@@ -535,6 +544,11 @@ button:disabled {
 
   .meal-choice img {
     height: 150px;
+  }
+
+  .meal-symbol {
+    height: 150px;
+    font-size: 5.5rem;
   }
 
   .meal-choice span {

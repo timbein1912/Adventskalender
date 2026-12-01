@@ -1,10 +1,39 @@
 <!DOCTYPE html>
 <html lang="de">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Türchen 2 – Abendessen</title><link rel="stylesheet" href="../style.css"></head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Türchen 2 – Schwäbisches Abendessen</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
 <body class="tuerchen choice-page" data-door="2" data-date="7">
-  <h1>Wähle dein Abendessen</h1><p class="choice-date">Abendessen am 7.12.</p>
-  <main class="swipe-area"><article id="swipe-card" class="swipe-card" aria-live="polite"><div id="meal-emoji" class="meal-emoji"></div><h2 id="meal-name" class="meal-name"></h2><p id="meal-note" class="meal-note"></p><span id="progress" class="progress"></span></article></main>
-  <div class="swipe-actions"><button id="skip-button" class="skip-button" type="button">← Lieber nicht</button><button id="choose-button" class="choose-button" type="button">Das nehme ich →</button></div>
-  <a class="back-link" href="../index.html">Zurück zum Kalender</a><script src="../door.js"></script>
+  <h1>Wähle dein schwäbisches Abendessen für den 7.12.</h1>
+
+  <main class="meal-grid" id="meal-grid" aria-label="Vier schwäbische Abendessen">
+    <button class="meal-choice" type="button" data-meal="Käsespätzle">
+      <img src="../assets/images/Käsespätzle.jpg" alt="Käsespätzle">
+      <span>Käsespätzle</span>
+    </button>
+
+    <button class="meal-choice" type="button" data-meal="Schwäbische Maultaschen in Brühe">
+      <img src="../assets/images/maultaschen%20in%20brühe.jpg" alt="Schwäbische Maultaschen in Brühe">
+      <span>Schwäbische Maultaschen in Brühe</span>
+    </button>
+
+    <button class="meal-choice" type="button" data-meal="Gebratene Maultaschen mit Ei">
+      <img src="../assets/images/gebratene-maultaschen-mit-ei.jpg" alt="Gebratene Maultaschen mit Ei">
+      <span>Gebratene Maultaschen mit Ei</span>
+    </button>
+
+    <button class="meal-choice" type="button" data-meal="Schupfnudeln mit Sauerkraut und Speck">
+      <img src="../assets/images/Schupfnudeln-mit-Sauerkraut-und%20Speck.jpg" alt="Schupfnudeln mit Sauerkraut und Speck">
+      <span>Schupfnudeln mit Sauerkraut und Speck</span>
+    </button>
+  </main>
+
+  <p id="selection-status" class="selection-status" aria-live="polite"></p>
+  <a class="back-link" href="../index.html">Zurück zum Kalender</a>
+
+  <script src="door2.js"></script>
 </body>
 </html>
